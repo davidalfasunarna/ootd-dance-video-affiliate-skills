@@ -18,7 +18,7 @@ Model `gpt_image_2_6`, `aspect_ratio` 9:16, `resolution` 2k, `quality` high.
 Referensi berurutan (role `image_references`): gambar look, gambar wajah.
 
 ```
-The first attached reference image is the single source of truth for this woman and her outfit: the same face, hair, body, garments, colours and lengths. The second attached reference image is the single source of truth for her face: a full likeness match. A vertical 9:16 still frame from a casual TikTok dance video she is filming of herself, shot by a smartphone on a tripod at chest height about one and a half metres away, wide phone lens, deep focus, natural available light, true-to-life colour, authentic phone-camera look with fine sensor noise, no cinematic blur. This exact woman, [SIAPA], [RAMBUT] hair worn loose, and a slim figure with natural, unemphasised proportions, is framed from mid-thigh up and fills most of the frame, with her head in the upper part of the frame and a little space above it. She is caught mid-groove at the very start of a dance: weight on her left leg, shoulders slightly tilted, her right hand raised beside her shoulder in a small relaxed wave and her left hand resting on her waist, with a playful open smile and her eyes on the lens. She wears exactly the outfit of the first reference image: [OUTFIT], with no bag. She is [LOKASI]. One woman only, no mirrors, no text, no logos, no watermark.
+The first attached reference image is the single source of truth for this woman and her outfit: the same face, hair, body, garments, colours and lengths. The second attached reference image is the single source of truth for her face: a full likeness match. A vertical 9:16 still frame from a casual TikTok dance video she is filming of herself, shot by a smartphone on a tripod at chest height about one and a half metres away, wide phone lens, deep focus, natural available light, true-to-life colour, authentic phone-camera look with fine sensor noise, no cinematic blur. This exact woman, [SIAPA], [RAMBUT] hair worn loose, and a slim figure with natural, unemphasised proportions, is framed from mid-thigh up and fills most of the frame, with her head in the upper part of the frame and a little space above it. The bottom edge of the frame cuts across her thighs: her knees, lower legs and feet are outside the frame. She is caught mid-groove at the very start of a dance: weight on her left leg, shoulders slightly tilted, her right hand raised beside her shoulder in a small relaxed wave and her left hand resting on her waist, with a playful open smile and her eyes on the lens. She wears exactly the outfit of the first reference image: [OUTFIT], with no bag. She is [LOKASI]. One woman only, no mirrors, no text, no logos, no watermark.
 ```
 
 Kalau sudah ada frame di lokasi yang sama (misalnya dari video sebelumnya),
@@ -35,8 +35,17 @@ Slot:
 | --- | --- |
 | SIAPA | usia, asal, warna kulit, sama dengan prompt wajah. Contoh: `a 25-year-old Chinese Indonesian woman with fair skin` |
 | RAMBUT | sama dengan prompt wajah. Contoh: `long, softly wavy chestnut brown` |
-| OUTFIT | kalimat outfit dari look terpilih, **tanpa tas** dan tanpa aksesori yang menggantung |
+| OUTFIT | kalimat outfit dari look terpilih, **tanpa tas** dan tanpa aksesori yang menggantung, dan hanya sampai bagian yang masuk bingkai (lihat catatan pakaian panjang) |
 | LOKASI | satu kalimat: tempat, tiga atau empat benda, arah dan warna cahaya |
+
+Pakaian panjang (dress, rok midi atau maxi, celana panjang lebar): jangan
+menulis panjangnya sampai betis atau mata kaki di kalimat OUTFIT. Model gambar
+akan melebarkan bingkai supaya seluruh pakaian terlihat, dan hasilnya kembali
+menjadi foto seluruh badan. Tulis bagian bawahnya sebagai sesuatu yang keluar
+bingkai, misalnya `a gathered elastic waist and a skirt that continues below the
+bottom edge of the frame`. Pada uji dengan dress midi, frame pertama memperlihatkan
+gaun sampai ujungnya; dengan kalimat ini dan kalimat potong di templat, bingkainya
+merapat sampai sekitar lutut.
 
 Contoh LOKASI yang sudah dipakai:
 
@@ -50,6 +59,10 @@ on a small covered home terrace with a white-painted wall, a light grey stone fl
 
 ```
 on the front veranda of a traditional Javanese wooden house: carved dark teak double doors behind her, old patterned cement floor tiles, and two potted palms at the sides, in warm late-afternoon daylight
+```
+
+```
+on the open terrace of a Balinese villa: a carved pale-stone wall and a dark wooden door behind her, a terracotta tile floor, and frangipani trees and potted tropical plants at the sides, in soft warm morning daylight
 ```
 
 Dua atau tiga lokasi rumahan yang dipakai berulang per karakter sudah cukup, dan
@@ -109,7 +122,9 @@ pertahankan ketukan pembuka dan penutup.
 
 Ketiganya menghasilkan video yang lolos pemeriksaan frame pada percobaan pertama.
 Gunakan sebagai contoh nada dan kepadatan, bukan untuk disalin: tiap karakter dan
-lagu layak mendapat rangkaian gerak sendiri.
+lagu layak mendapat rangkaian gerak sendiri. Rangkaian keempat, yang disusun baru
+dari kosakata di bagian 5 untuk karakter, dress, dan lokasi lain pada sekitar 138
+BPM, juga lolos pada render pertama.
 
 ### Sekitar 97 BPM, memantul dan ceria
 

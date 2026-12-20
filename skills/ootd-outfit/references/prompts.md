@@ -90,9 +90,23 @@ a knee-length open-front batik outer robe in terracotta and cream with a traditi
 
 ## Dari pratinjau ke produk nyata
 
-Untuk look dari produk nyata, tambahkan foto produk sebagai referensi kedua dan
-ganti kalimat pembuka menjadi dua sumber kebenaran: referensi pertama untuk wajah
-dan rambut, referensi kedua untuk pakaian ("the same garment, with its cut, colour,
-print, length and details, now worn on her body"). Tetap tulis kalimat OUTFIT
-berdasarkan apa yang terlihat di foto produk, dan jangan menambah detail yang
-tidak ada di foto.
+Untuk look dari produk nyata, foto produk menjadi referensi kedua. Parameter
+sama; media berurutan dengan role `image_references`: gambar wajah, lalu foto
+produk.
+
+```
+The first attached reference image is the single source of truth for this woman's face and hair: the same facial structure, brows, eyes, nose, lips, skin tone and hair colour, a full likeness match. The second attached reference image is a product photograph and the single source of truth for her [JENIS PAKAIAN]: the same garment, with its cut, colour, print, length and details, now worn on her body. A full-length fashion lookbook photograph in a vertical 9:16 frame of this exact woman, [SIAPA] and a slim figure with natural, unemphasised proportions, standing facing the camera in a relaxed natural pose with her weight on one leg, her whole body from the top of her head to her shoes inside the frame, with clear space above her head and below her feet. Her [RAMBUT] hair, the same as in the first reference image, falls loose over her shoulders. She wears exactly the [JENIS PAKAIAN] of the second reference image: [OUTFIT]. Plain seamless neutral light-grey studio backdrop and floor, soft even diffused light from the front, true-to-life colour, natural skin texture, real fabric texture with visible seams and stitching, cinematic live-action realism, subtle photographic grain. A calm, friendly expression with a soft closed-mouth smile, eyes to the camera, arms relaxed at her sides. One woman only, one single photograph, no text, no logos, no watermark.
+```
+
+JENIS PAKAIAN adalah satu kata benda untuk barang di foto (`dress`, `blouse`,
+`cardigan`, `two-piece set`). OUTFIT ditulis dari apa yang terlihat di foto produk:
+warna dasar, motif, potongan, lengan, panjang. Jangan menambah detail yang tidak
+ada di foto. Pakaian lain yang bukan produk (bawahan polos, alas kaki) ditulis
+setelahnya seperti biasa.
+
+Sudah diuji satu kali, dengan foto flat-lay sebuah dress rayon bermotif: warna,
+motif, lengan, garis leher, pinggang, dan panjangnya terbawa dengan tepat. Tetap
+bandingkan hasilnya dengan foto produk dari dekat, terutama kancing, panjang
+lengan, dan kerapatan motif. Yang teruji adalah foto produk berlatar polos dengan
+barang terlihat utuh. Foto produk yang dikenakan model lain belum diuji; kalau
+hanya itu yang ada, periksa bahwa wajah dan pose model itu tidak ikut terbawa.

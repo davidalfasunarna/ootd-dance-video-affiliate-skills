@@ -14,7 +14,7 @@ English. You can talk to Claude in either language.
 
 | Step | Skill | What it does | Output |
 | --- | --- | --- | --- |
-| 1 | [`ootd-character`](skills/ootd-character/SKILL.md) | Numbered face candidates, your pick, a base outfit, a character sheet | A face image and character sheet reused across all content |
+| 1 | [`ootd-character`](skills/ootd-character/SKILL.md) | Numbered face candidates, your pick, an optional three-panel character sheet | A face image that is reused as the reference for all content |
 | 2 | [`ootd-outfit`](skills/ootd-outfit/SKILL.md) | Research on best-selling outfits per market, a look list per character, look previews | A sourced research document and images of the character wearing each look |
 | 3 | [`ootd-dance-video`](skills/ootd-dance-video/SKILL.md) | Opening frame, choreography prompt, Seedance 2.6 render, frame checks, 4K | A 9:16, 15-second, single-take dance video |
 
@@ -133,12 +133,25 @@ One character with three face candidates, four look previews, and one video (a
 
 - The recipe, prompts, and cost figures come from one production run: three
   characters, twelve look previews, and three 4K videos.
-- Model names, parameters, and prices were checked again against the Higgsfield
+- On 20 December 2026 the written skills were followed end to end on a new case:
+  a new character, a different market (Bali), a dress taken from a product photo,
+  a new location, and a newly written choreography. The 720p video passed the
+  frame checks on its first render and was upscaled to 4K. That run changed all
+  three skills: an explicit modest top in the face prompt after one candidate was
+  flagged by the safety system, a regional anchor for origins the image model
+  renders poorly, a working way to read per-province Google Trends data, an exact
+  prompt for looks built from a product photo, and a tighter crop for long
+  garments in the opening frame.
+- The test was run by the same Claude session that wrote the skills, so it shows
+  that the written recipe works on a new case. It does not show how a session
+  that has never seen this project follows it.
+- Model names, parameters, and prices were checked against the Higgsfield
   connector on 20 December 2026.
-- The three scripts in `skills/ootd-dance-video/scripts/` were tested on sample
-  files.
+- The scripts were tested on sample files, and the browser frame sheet on a real
+  rendered video.
 - Installing from this repository with the Claude Code commands above was tested.
   Uploading the ZIPs in the Claude app was not.
+- The sound of the generated videos has not been reviewed by ear.
 
 If a step does not work for you, please open an issue.
 

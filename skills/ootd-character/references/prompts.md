@@ -13,18 +13,18 @@ teruji: periksa lebih teliti dan katakan itu ke pengguna.
 Model `soul_2`, `aspect_ratio` 3:4, `quality` 2k, tanpa referensi.
 
 ```
-front-view shot, face close up of a stunningly beautiful [USIA] years old [ASAL], with model facial features, [KULIT] skin, [MATA] eyes, natural skin texture, and [RAMBUT] hair worn loose and swept back from the face. She has [EKSPRESI], wearing a simple neckline outfit. Head-and-shoulders, whole head and hair visible, seamless bright white studio backdrop, soft even light on both sides of her face, neutral colour, true-to-life realism, gaze locked on the lens.
+front-view shot, face close up of a stunningly beautiful [USIA] years old [ASAL], with model facial features, [KULIT] skin, [MATA] eyes, natural skin texture, and [RAMBUT] hair worn loose and swept back from the face. She has [EKSPRESI], wearing a plain white crew-neck t-shirt. Head-and-shoulders, whole head and hair visible, seamless bright white studio backdrop, soft even light on both sides of her face, neutral colour, true-to-life realism, gaze locked on the lens.
 ```
 
 Isi slot:
 
 | Slot | Contoh |
 | --- | --- |
-| USIA | 24, 25, 26, 27 (selalu 21 ke atas) |
-| ASAL | Chinese Indonesian; Indonesian of Sundanese descent; Indonesian of Javanese descent |
+| USIA | 22 sampai 27 (selalu 21 ke atas) |
+| ASAL | Chinese Indonesian; Indonesian of Sundanese descent; Indonesian of Javanese descent; Southeast Asian woman, Indonesian of Balinese descent |
 | KULIT | fair; light brown; lightly tanned; tan |
 | MATA | dark brown; brown |
-| RAMBUT | long, straight black; long, softly wavy black; long, softly wavy chestnut brown; shoulder-length, wavy dark brown |
+| RAMBUT | long, straight black; long, softly wavy black; long, softly wavy chestnut brown; shoulder-length, softly wavy black |
 
 Dua baris EKSPRESI yang saling melengkapi:
 
@@ -38,9 +38,18 @@ a sweet, wholesome, radiant beauty and a tender, open-hearted, serene expression
 
 Catatan:
 
+- Kalimat pakaian sengaja eksplisit. Versi awalnya, "wearing a simple neckline
+  outfit", menghasilkan atasan bertali dengan bahu terbuka, dan satu dari tiga
+  kandidat ditandai sistem keamanan (`nsfw`). Dengan kaus putih, empat dari empat
+  lolos.
 - "[suku] Indonesian" kadang meleset ke wajah non-Indonesia. Kalau itu terjadi,
   ganti ke "Indonesian of [suku] descent" dan perbaiki kata warna kulit.
+- Untuk asal yang jarang dikenali model, tambahkan jangkar kawasan di depan:
+  "Southeast Asian woman, Indonesian of [suku] descent".
 - Jangan memakai "olive skin".
+- Panjang rambut bisa bergeser (kandidat "shoulder-length" pernah keluar berambut
+  panjang). Kalau panjang rambut penting bagi pengguna, itu alasan untuk membuat
+  ulang.
 - Untuk tiga kandidat per tipe, ubah sedikitnya dua slot antar kandidat.
 
 ## 2. Outfit dasar (flat-lay)
@@ -59,24 +68,26 @@ Model `gpt_image_2_6`, `aspect_ratio` 16:9, `resolution` 2k, `quality` high.
 Media berurutan dengan role `image_references`: wajah terpilih, lalu outfit dasar.
 
 ```
-the first attached reference image is the single source of truth for this woman's face: the same facial structure, brows, eyes, nose, lips and skin tone, a full likeness match to the first attached reference image. the second attached reference image is the single source of truth for her clothes: the same garments, footwear and accessories as in the second attached reference image, with their cut, construction, materials and hardware, now worn on her body. With this exact woman in this exact outfit, create a horizontal three-panel photographic character appearance sheet on a plain neutral light-grey studio backdrop with thin white vertical separators, lit from the front by soft, even, diffused studio light, the same in all three panels and equal on both sides of the face and body: a wardrobe fitting of a real actress in real clothes, cinematic live-action realism, natural skin texture with visible pores, subtle photographic grain. She is a [USIA]-year-old [ASAL] woman with a slim figure with natural, unemphasised proportions. Her [RAMBUT] hair, the same as in the first attached reference image, falls loose over her shoulders and down her back. She wears a regular-fit WHITE cotton jersey crew-neck t-shirt with short sleeves, a narrow ribbed neckband and a straight hem, tucked at the front into straight-leg DARK INDIGO denim jeans with a mid rise, five pockets and tonal stitching, full length to the ankle, and WHITE smooth leather low-top sneakers with flat white soles and white laces. Every material reads as real cotton jersey, denim and leather with visible stitching and a clean, lightly worn finish. The outfit sits in deep, clean tones of white and dark indigo. She stands straight in a relaxed, neutral pose with natural adult proportions, the waist at the middle of the figure, arms loose at the sides, both hands empty and relaxed. [PANEL KIRI] Centre panel: a full-length rear view from head to footwear, showing the back of her long [WARNA RAMBUT] hair falling down her back, the plain back of the white t-shirt, the back pockets of the dark indigo jeans and the heels of the white leather sneakers. Right panel: one large head-and-shoulders portrait with the whole head inside the frame and clear space above it, the same face as the first attached reference image, her [RAMBUT] hair worn loose, the ribbed neckband of the white t-shirt at the neck and shoulders, calm and neutral, eyes to the camera. Exactly one visible face across the sheet, in the right panel only. The garments, materials, colours, hardware and footwear stay identical across all three views.
+the first attached reference image is the single source of truth for this woman's face: the same facial structure, brows, eyes, nose, lips and skin tone, a full likeness match to the first attached reference image. the second attached reference image is the single source of truth for her clothes: the same garments, footwear and accessories as in the second attached reference image, with their cut, construction, materials and hardware, now worn on her body. With this exact woman in this exact outfit, create a horizontal three-panel photographic character appearance sheet on a plain neutral light-grey studio backdrop with thin white vertical separators, lit from the front by soft, even, diffused studio light, the same in all three panels and equal on both sides of the face and body: a wardrobe fitting of a real actress in real clothes, cinematic live-action realism, natural skin texture with visible pores, subtle photographic grain. She is [SIAPA], and a slim figure with natural, unemphasised proportions. Her [RAMBUT] hair, the same as in the first attached reference image, [RAMBUT JATUH]. She wears a regular-fit WHITE cotton jersey crew-neck t-shirt with short sleeves, a narrow ribbed neckband and a straight hem, tucked at the front into straight-leg DARK INDIGO denim jeans with a mid rise, five pockets and tonal stitching, full length to the ankle, and WHITE smooth leather low-top sneakers with flat white soles and white laces. Every material reads as real cotton jersey, denim and leather with visible stitching and a clean, lightly worn finish. The outfit sits in deep, clean tones of white and dark indigo. She stands straight in a relaxed, neutral pose with natural adult proportions, the waist at the middle of the figure, arms loose at the sides, both hands empty and relaxed. Left panel: a front view of the outfit on the body, framed from the base of the neck down to the footwear, the top edge of the panel sitting just above the ribbed neckband of the white t-shirt, natural proportions, showing the regular fit of the white t-shirt with its ribbed neckband, tucked at the front into the dark indigo jeans with their five-pocket front and tonal stitching, and the white leather sneakers. Centre panel: a full-length rear view from head to footwear, showing the back of her [RAMBUT BELAKANG], the plain back of the white t-shirt, the back pockets of the dark indigo jeans and the heels of the white leather sneakers. Right panel: one large head-and-shoulders portrait with the whole head inside the frame and clear space above it, the same face as the first attached reference image, her [RAMBUT] hair worn loose, the ribbed neckband of the white t-shirt at the neck and shoulders, calm and neutral, eyes to the camera. Exactly one visible face across the sheet, in the right panel only. The garments, materials, colours, hardware and footwear stay identical across all three views.
 ```
 
-Kalimat PANEL KIRI, percobaan pertama:
+Slot:
 
-```
-Left panel: the front of the outfit from the neck down to the footwear, natural proportions, the head above the crop, showing the regular fit of the white t-shirt with its ribbed neckband, tucked at the front into the dark indigo jeans with their five-pocket front and tonal stitching, and the white leather sneakers.
-```
+| Slot | Rambut panjang | Rambut sebahu |
+| --- | --- | --- |
+| SIAPA | `a 25-year-old Chinese Indonesian woman with fair skin` | `a 24-year-old Indonesian woman of Balinese descent with lightly tanned skin` |
+| RAMBUT | `long, softly wavy chestnut brown` | `shoulder-length, softly wavy black` |
+| RAMBUT JATUH | `falls loose over her shoulders and down her back` | `is worn loose and ends at her shoulders` |
+| RAMBUT BELAKANG | `long chestnut brown hair falling down her back` | `shoulder-length black hair` |
 
-Kalimat PANEL KIRI, percobaan kedua (kalau wajah masih muncul di panel kiri):
+SIAPA dipakai lagi, persis sama, di prompt look dan frame pembuka. Simpan di
+catatan proyek.
 
-```
-Left panel: a front view of the outfit on the body, framed from the base of the neck down to the footwear, the top edge of the panel sitting just above the ribbed neckband of the white t-shirt, natural proportions, showing the regular fit of the white t-shirt with its ribbed neckband, tucked at the front into the dark indigo jeans with their five-pocket front and tonal stitching, and the white leather sneakers.
-```
+Panel kiri hampir selalu tetap menampilkan wajah kecil walau prompt memintanya
+dipotong di leher. Kalau wajah kecil itu cocok dengan wajah utama, lembarnya layak
+pakai.
 
-Kedua versi masih bisa menampilkan wajah kecil di panel kiri. Kalau wajah kecil itu
-cocok dengan wajah utama, lembarnya tetap layak pakai.
-
-Kalau outfit dasarnya bukan kaus putih, jeans, dan sneakers, tulis ulang kalimat
-pakaian di tengah prompt supaya cocok dengan flat-lay yang dipakai. Huruf besar pada
-warna (WHITE, DARK INDIGO) membantu model menjaga warna.
+Kalau outfit dasarnya bukan kaus putih, jeans, dan sneakers, jangan menambal
+prompt ini: ikuti workflow `/character-sheet` Higgsfield untuk menulis prompt
+outfit dan lembarnya. Huruf besar pada warna (WHITE, DARK INDIGO) membantu model
+menjaga warna.

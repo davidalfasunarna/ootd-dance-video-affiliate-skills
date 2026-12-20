@@ -97,17 +97,21 @@ python3 scripts/prepare_audio.py <file-dari-pengguna> audio/potongan/<nama>_15s.
 ```
 
 Jalankan dari folder proyek, dengan path skrip dari folder skill ini. Skrip
-mengambil 15 detik mulai dari `--start` (MP3 192 kbps), mencetak SHA-256 hasilnya
-(untuk memastikan file yang terunggah memang file ini), dan memperkirakan tempo.
+mengambil 15 detik mulai dari `--start` (MP3 192 kbps), mencetak SHA-256 hasilnya,
+dan memperkirakan tempo. SHA-256 itu hanya untuk mencocokkan file yang sama persis
+dengan salinannya yang terunggah; potongan yang dibuat ulang di mesin lain punya
+SHA berbeda walau isinya sama.
 File asli pengguna tidak diubah. Kalau file pengguna sudah tepat 15 detik,
 hasilnya sama panjang dan skrip tetap berguna untuk tempo. Titik mulai adalah pilihan pengguna: jangan menggesernya
 sendiri, kecuali mereka menyerahkannya, dan kalau begitu katakan detik berapa yang
 dipakai.
 
 Tempo itu perkiraan dari analisa ketukan: untuk satu lagu bisa keluar dua kandidat
-yang sama masuk akalnya (misalnya 82 dan 123, atau 69 dan 138). Pilih yang terasa
-sebagai ayunan badan, bukan ketukan hi-hat, dan sebutkan ke pengguna bahwa itu
-perkiraan. Kalau pengguna tahu tempo lagunya, pakai angka mereka.
+yang sama masuk akalnya (misalnya 82 dan 123, atau 69 dan 138). `tempo_bpm` adalah
+pilihan skrip: kandidat terkuat, atau kandidat yang hampir sama kuat tetapi berada
+di rentang 80 sampai 160 BPM, rentang ketukan badan untuk lagu joget. Sebutkan ke
+pengguna bahwa itu perkiraan, dan kalau mereka tahu tempo lagunya, pakai angka
+mereka.
 
 Audio harus ada di Higgsfield sebelum render. Kalau lingkungan kerja bisa
 menjangkau host unggahnya: `media_upload`, PUT file ke URL yang diberikan, lalu
@@ -132,6 +136,9 @@ video jadi 105 kredit atau lebih.
 Periksa tiap frame sebelum lanjut:
 
 - Bingkai setengah paha ke atas, kepala utuh dengan sedikit ruang di atasnya.
+  Untuk dress atau bawahan panjang, bingkai cenderung melebar sampai seluruh
+  pakaian terlihat; catatan pakaian panjang di `references/prompts.md`
+  menjelaskan cara menulisnya.
 - Wajah cocok dengan gambar wajah karakter (bandingkan dari dekat).
 - Outfit sama dengan look: jenis, warna, panjang, motif. Tanpa tas.
 - Sudah di tengah gerakan: satu tangan melambai, satu di pinggang, senyum terbuka.
@@ -181,13 +188,17 @@ Setelah arahnya disetujui, sisanya boleh langsung di resolusi akhir.
 
 ### 6. Tunggu dan tangani hasil
 
-Render 15 detik memakan sekitar 4 sampai 6 menit. Pantau dengan `jobs_wait`
+Render 15 detik memakan sekitar 4 sampai 7 menit. Pantau dengan `jobs_wait`
 (batas waktu pendek, diulang). Konektor tidak menyediakan pembatalan untuk job
 video yang sudah dikirim, jadi pastikan parameter benar sebelum mengirim.
 
 - Selesai: lanjut ke pemeriksaan.
 - `ip_detected` atau error hak cipta: lihat Batas. Video lain di batch yang sama
   tidak terpengaruh.
+- `nsfw` (ditandai sistem keamanan): jangan mengakali penandaannya. Periksa bahwa
+  frame pembuka dan prompt memang sopan dan jelas berpakaian, perbaiki bila
+  perlu, kirim ulang satu kali, lalu laporkan. Pada gambar, job yang ditandai
+  tidak dikenai biaya; untuk video belum pernah teramati, jadi cek saldonya.
 - Gagal karena sebab lain: baca errornya, perbaiki penyebabnya, baru kirim ulang.
 
 ### 7. Periksa sebelum menunjukkan
@@ -201,7 +212,9 @@ python3 scripts/frame_sheet.py video.mp4 wajah.jpg --top 0.5 --times 1,5,9,13 --
 
 Kalau file tidak bisa diunduh ke lingkungan kerja tetapi ada alat browser,
 `scripts/browser_frames.js` membuat lembar yang sama di halaman browser untuk
-di-screenshot.
+di-screenshot. Ukurannya menyesuaikan jendela. Panggil lagi dengan enam frame,
+tiga kolom, dan bagian atas 0,6 untuk melihat wajah dan tangan dari dekat. Di
+browser berbasis Chromium hasilnya juga menyebut ada tidaknya trek suara.
 
 Yang dicek:
 

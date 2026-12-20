@@ -12,7 +12,9 @@ Isi:
 ## 1. Pernyataan marketplace
 
 Marketplace besar rutin merilis tren belanja lewat siaran pers, sering dikutip
-media nasional dan daerah. Cari dengan pola:
+media nasional dan daerah. Satu atau dua pencarian
+yang sempit per pasar sudah cukup; hasil pencarian yang lebar hanya memenuhi
+konteks. Cari dengan pola:
 
 - `[marketplace] produk fesyen terlaris [provinsi] [tahun]`
 - `[marketplace] tren belanja [provinsi]`
@@ -38,10 +40,22 @@ Langkah:
    Kalau permintaan pertama dibalas "429 Too Many Requests", buka dulu halaman
    depan Google Trends lalu muat ulang alamat itu satu kali. Kalau masih ditolak,
    berhenti dan katakan ke pengguna; jangan mencari jalan memutar.
-2. Baca widget "Perbandingan perincian menurut subwilayah". Tiap provinsi punya
-   porsi untuk kelima kata yang jumlahnya 100%. Tombol unduh di widget itu
-   memberi CSV berisi semua provinsi.
-3. Catat juga rata-rata nasional tiap kata dari grafik "Minat seiring waktu".
+2. Ambil porsi per provinsi. Angkanya tidak ada di teks halaman: widget peta
+   perbandingan per subwilayah hanya menampilkan legenda, dan angkanya baru muncul
+   saat kursor diarahkan ke peta. Cara yang andal: tunggu sekitar lima detik
+   sampai halaman termuat, lalu jalankan `scripts/trends_shares.js` lewat alat
+   JavaScript browser. Skrip itu meminta ulang data yang dipakai halaman itu
+   sendiri dan mengembalikan tabel semua provinsi; porsi kelima kata di tiap
+   provinsi berjumlah sekitar 100. Tombol unduh di widget memberi CSV yang sama,
+   tetapi mengunduh file biasanya butuh izin pengguna.
+3. Rata-rata nasional tiap kata dan daftar kueri yang sedang naik per kata ada
+   di teks halaman (baris "Rata-rata" di bawah grafik, dan bagian kueri terkait).
+   Kueri yang naik sering memberi kata kunci produk yang lebih tajam, misalnya
+   "kulot rayon" atau "celana kulot linen".
+
+Nama widget dan labelnya berubah-ubah menurut bahasa dan versi halaman, jadi
+jangan mencari teks label tertentu. Lapis ini butuh alat browser; tanpa itu,
+lewati dan catat di batas riset bahwa minat cari per provinsi tidak diperiksa.
 
 Cara menyusun perbandingan:
 
@@ -137,6 +151,29 @@ Pola yang terbaca:
 - Busana muslim (gamis, hijab) adalah kategori terbesar di Jawa Barat dan Jawa
   Tengah. Kalau konsep video tidak memakainya, yang dimainkan adalah lapis kedua,
   dan pengguna perlu tahu itu.
+
+Contoh kedua, pasar yang lain bentuknya: Bali, dua perbandingan (12 bulan sampai
+20 Desember 2026).
+
+| Kata | Bali | DKI Jakarta | Jawa Barat | Jawa Tengah | Jawa Timur |
+| --- | --- | --- | --- | --- | --- |
+| daster (perbandingan A) | 28% | 23% | 32% | 38% | 42% |
+| kulot (A) | 16% | 12% | 17% | 21% | 19% |
+| crop top (A) | 15% | 12% | 10% | 8% | 8% |
+| cardigan (A) | 24% | 38% | 29% | 23% | 22% |
+| one set (A) | 17% | 15% | 12% | 10% | 9% |
+| dress bali (perbandingan B) | 54% | 4% | 2% | 1% | 2% |
+| long dress (B) | 25% | 56% | 57% | 57% | 55% |
+| mini dress (B) | 18% | 32% | 31% | 30% | 32% |
+
+Yang terbaca: di Bali porsi crop top dan one set paling tinggi di antara provinsi
+ini dan cardigan lebih rendah daripada di Jakarta; "dress bali" mendominasi
+kelompok dress di Bali dan hampir tidak dicari di tempat lain. Ditambah satu
+artikel tentang penjual pakaian rayon di Bali, itu cukup untuk empat look: crop
+top dengan kulot rayon bermotif, one set linen, dress rayon bermotif, dan outer
+kimono endek (yang terakhir hanya berdasar deskripsi produk lokal, dan ditulis
+begitu). "dress bali" adalah kata umum yang mencakup banyak niat, jadi dicatat
+sebagai minat cari, bukan bukti penjualan.
 
 Sumber contoh (untuk ditelusuri, bukan untuk dikutip mentah):
 

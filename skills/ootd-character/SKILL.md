@@ -1,14 +1,15 @@
 ---
 name: ootd-character
-description: "Membuat karakter model fashion AI yang orisinal dan konsisten lewat konektor Higgsfield: kandidat wajah bernomor, pilihan pengguna, outfit dasar, dan lembar karakter tiga panel yang dipakai ulang di semua gambar dan video. Pakai skill ini setiap kali pengguna ingin membuat karakter, model, persona, atau influencer AI untuk akun OOTD, afiliasi fashion, atau konten joget; meminta \"kandidat wajah\", \"buat cewek AI\", \"virtual model\", atau wajah yang sama di banyak konten; juga ketika mereka baru mau memulai akun model AI dan belum punya karakter. English: create a consistent original AI fashion character, AI influencer face options, and a character sheet for OOTD / affiliate dance videos."
+description: "Membuat karakter model fashion AI yang orisinal dan konsisten lewat konektor Higgsfield: kandidat wajah bernomor, pilihan pengguna, dan lembar karakter tiga panel bila diminta; gambar wajah terpilih dipakai ulang di semua gambar dan video. Pakai skill ini setiap kali pengguna ingin membuat karakter, model, persona, atau influencer AI untuk akun OOTD, afiliasi fashion, atau konten joget; meminta \"kandidat wajah\", \"buat cewek AI\", \"virtual model\", atau wajah yang sama di banyak konten; juga ketika mereka baru mau memulai akun model AI dan belum punya karakter. English: create a consistent original AI fashion character, AI influencer face options, and a character sheet for OOTD / affiliate dance videos."
 ---
 
 # OOTD character
 
 Skill pertama dari tiga (karakter, outfit, video). Hasilnya satu atau beberapa
-karakter orisinal dengan dua aset: **gambar wajah** dan **lembar karakter**.
-Job ID gambar wajah adalah identitas karakter; skill outfit dan video memakainya
-sebagai referensi di setiap generasi, jadi jangan lanjut sebelum pengguna memilih.
+karakter orisinal: **gambar wajah** terpilih dan, bila diminta, **lembar
+karakter**. Job ID gambar wajah adalah identitas karakter; skill outfit dan video
+memakainya sebagai referensi di setiap generasi, jadi jangan lanjut sebelum
+pengguna memilih.
 
 Semua generasi berjalan lewat konektor Higgsfield. Kalau konektornya tidak ada di
 sesi, katakan itu dan berhenti; jangan mengganti dengan alat gambar lain, karena
@@ -41,11 +42,6 @@ dengan variasi yang wajar dan sebutkan apa yang kamu pilih.
 - `get_memory` sekali sebelum generasi pertama.
 - `models_explore` (action `get`) untuk model yang dipakai, karena nama model dan
   parameternya berubah dari waktu ke waktu.
-- Konektor Higgsfield meminta workflow lembar karakternya dimuat lebih dulu
-  (`get_preset_instructions` dengan preset `/character-sheet`). Lakukan itu, lalu
-  pakai templat di skill ini sebagai isian yang sudah teruji. Kalau struktur
-  workflow terbaru berbeda dari templat ini, ikuti workflow-nya untuk struktur dan
-  templat ini untuk isi.
 - Minta penawaran dengan `estimate_image_cost` dan sebutkan totalnya sebelum
   generasi. Angka yang pernah teramati ada di bagian Biaya, tetapi penawaran
   terbaru yang berlaku.
@@ -54,11 +50,10 @@ dengan variasi yang wajar dan sebutkan apa yang kamu pilih.
 
 Buat **tiga kandidat per tipe** dengan `generate_image_batch` (model `soul_2`,
 `aspect_ratio` 3:4, `quality` 2k, `use_case` `portrait_fashion`, tanpa gambar
-referensi). Templat dan slotnya ada
-di `references/prompts.md`. Beri tiap kandidat nomor urut yang stabil, karena
-pengguna akan memilih dengan nomor.
+referensi). Templat dan slotnya ada di `references/prompts.md`. Beri tiap kandidat
+nomor urut yang stabil, karena pengguna akan memilih dengan nomor.
 
-Variasikan antar kandidat: usia (24 sampai 27), warna kulit, panjang dan tekstur
+Variasikan antar kandidat: usia (22 sampai 27), warna kulit, panjang dan tekstur
 rambut, dan baris ekspresi (glamor atau manis). Tiga kandidat yang nyaris kembar
 tidak memberi pilihan.
 
@@ -70,6 +65,11 @@ Pelajaran soal kata asal:
   "Indonesian of Javanese descent" dengan kata kulit sederhana, dan hasilnya lebih
   dekat. Bentuk pertama tidak selalu gagal (dua wajah yang akhirnya dipilih
   memakainya), jadi mulai dari mana saja dan pindah ke bentuk kedua bila meleset.
+- Untuk asal yang jarang dikenali model, "Indonesian of ... descent" saja belum
+  cukup: tiga kandidat "Indonesian of Balinese descent" semuanya condong ke wajah
+  Asia Selatan. Menambahkan jangkar kawasan ("Southeast Asian woman, Indonesian of
+  Balinese descent") mengembalikan dua dari tiga. Pakai jangkar itu sejak awal
+  untuk asal di luar tiga yang sudah teruji (Jawa, Sunda, Tionghoa-Indonesia).
 - Hindari "olive skin". Tulis warna kulit dengan kata sederhana: fair, light
   brown, lightly tanned, tan.
 - Perbedaan antar tipe sebagian besar datang dari warna kulit dan rambut yang kamu
@@ -84,41 +84,53 @@ gambaran yang diminta. Kandidat yang meleset dibuat ulang **satu kali** dengan
 kata asal atau warna kulit yang diperbaiki; kalau masih meleset, tampilkan dan
 katakan apa adanya.
 
+Kalau sebuah kandidat kembali dengan status `nsfw` (ditandai sistem keamanan),
+job itu tidak dikenai biaya. Jangan mencoba mengakali penandaannya. Periksa
+promptnya: potret ini seharusnya berpakaian sopan dan jelas, jadi pastikan kalimat
+pakaiannya eksplisit (templat memakai kaus putih berleher bulat), lalu buat ulang
+satu kali. Kalau ditandai lagi, lewati kandidat itu dan katakan ke pengguna.
+
 Tampilkan semua kandidat dalam satu galeri (`show_generation_by_ids`) berurutan
 nomornya, lalu minta pengguna memilih satu per tipe.
 
-### 5. Outfit dasar
+### 5. Lembar karakter (opsional)
 
-Langkah 5 dan 6 menghasilkan lembar karakter. Skill outfit dan video hanya
-memakai gambar wajah, jadi lembar ini adalah catatan penampilan (depan, belakang,
-potret dekat) yang berguna saat butuh tampak belakang atau saat memakai workflow
-Higgsfield lain yang meminta lembar karakter. Biayanya kecil; kalau pengguna hanya
-ingin cepat sampai ke video, kedua langkah ini boleh dilewati dan katakan itu.
+Skill outfit dan video hanya memakai gambar wajah. Lembar karakter adalah catatan
+penampilan (badan dari depan, tampak belakang, potret dekat) yang berguna saat
+butuh tampak belakang atau saat memakai workflow Higgsfield lain yang meminta
+lembar karakter. Tawarkan; kalau pengguna hanya ingin cepat sampai ke video,
+lewati dan katakan itu.
 
-Buat satu flat-lay outfit netral dengan `seedream_5_5` (3:4, `resolution` 2k,
-`use_case` `product`): kaus putih, jeans biru tua, sneakers putih. Outfit ini sengaja polos karena atasan akan diganti
-produk di tiap video; ia hanya memberi lembar karakter pakaian yang tidak mencuri
-perhatian. Satu outfit dasar boleh dipakai untuk semua karakter.
+Lembar karakter adalah wilayah workflow `/character-sheet` milik Higgsfield
+(`get_preset_instructions`), rute Realism: wajah, flat-lay outfit, lalu lembar
+tiga panel. Workflow itu panjang dan meminta beberapa teks penulis prompt dimuat.
+Dua jalan:
 
-### 6. Lembar karakter
+- **Outfit dasar kaus putih, jeans, sneakers** (yang disarankan, karena atasan
+  akan diganti produk di tiap video): pakai langsung dua prompt di
+  `references/prompts.md`. Keduanya keluaran workflow itu untuk outfit ini dan
+  sudah dipakai untuk empat karakter. Flat-lay dengan `seedream_5_5` (3:4,
+  `resolution` 2k, `use_case` `product`); satu flat-lay boleh dipakai untuk semua
+  karakter. Lembar dengan `gpt_image_2_6` (16:9, `resolution` 2k, `quality` high,
+  `use_case` `characters`), media berurutan dengan role `image_references`:
+  **wajah, lalu flat-lay**.
+- **Outfit dasar lain, gaya selain foto realistis, atau look dalam bentuk
+  lembar**: muat workflow-nya dan ikuti, dengan wajah terpilih sebagai wajah yang
+  sudah disetujui.
 
-Untuk tiap wajah terpilih, buat lembar tiga panel dengan `gpt_image_2_6` (16:9,
-`resolution` 2k, `quality` high, `use_case` `characters`), media berurutan:
-**wajah, lalu outfit dasar** (role `image_references`). Panel kiri badan dari depan, panel tengah tampak
-belakang, panel kanan potret kepala dan bahu. Templat ada di
-`references/prompts.md`.
+Aturan satu wajah: lembar seharusnya hanya menampilkan wajah di panel kanan,
+tetapi panel kiri hampir selalu ikut menampilkan wajah kecil. Buat ulang paling
+banyak satu kali; kalau wajah kecil itu cocok dengan wajah utama, pakai saja dan
+catat. Jangan menghabiskan kredit mengejar ini.
 
-Masalah yang sudah diketahui: panel kiri sering tetap menampilkan wajah kecil
-walau prompt meminta "satu wajah saja". Buat ulang satu kali dengan kalimat panel
-kiri versi kedua di referensi; kalau masih muncul dan wajah kecilnya cocok dengan
-wajah utama, pakai saja dan catat. Jangan menghabiskan kredit mengejar ini.
-
-### 7. Catat untuk skill berikutnya
+### 6. Catat untuk skill berikutnya
 
 Tulis ke folder proyek pengguna (lihat Konvensi proyek):
 
 - `karakter/daftar-aset.md`: tiap aset dengan label, job ID, link, model, kredit,
-  dan catatan mutu. Tandai mana yang terpilih.
+  dan catatan mutu. Tandai mana yang terpilih, dan untuk tiap karakter terpilih
+  tulis frasa SIAPA dan RAMBUT-nya (lihat `references/prompts.md`), karena frasa
+  yang sama dipakai lagi di prompt look dan frame pembuka.
 - `karakter/prompt-karakter.md`: prompt yang benar-benar dipakai, supaya bisa
   diulang.
 
@@ -130,7 +142,7 @@ berputar-putar: tulis link dan sebuah skrip unduh (`curl` per file ke nama file
 tujuan) ke folder proyek, lalu katakan bahwa pengguna bisa menjalankannya sendiri
 atau mengizinkan host itu di pengaturan jaringannya.
 
-### 8. Serah terima
+### 7. Serah terima
 
 Tutup dengan ringkas: karakter mana yang jadi, di mana catatannya, berapa kredit
 terpakai, dan langkah berikutnya (skill `ootd-outfit`). Kalau ada lebih dari satu
@@ -161,9 +173,10 @@ mana yang dipakai.
 ## Biaya yang pernah teramati
 
 Desember 2026, satu gambar: Soul 2 (2k, 3:4) 0,12 kredit; Seedream 5.5 (2k) 1,5
-kredit; GPT Image 2.6 (2k, high) 2 kredit. Sembilan kandidat, tiga buat ulang, satu
-outfit, dan enam lembar karakter menghabiskan sekitar 15 kredit. Harga berubah;
-pakai angka ini hanya untuk memberi gambaran, lalu minta penawaran.
+kredit; GPT Image 2.6 (2k, high) 2 kredit. Tiga kandidat wajah dengan satu putaran
+ulang menghabiskan kurang dari 1 kredit; flat-lay dan satu lembar karakter 3,5
+kredit. Harga berubah; pakai angka ini hanya untuk memberi gambaran, lalu minta
+penawaran.
 
 ## Referensi
 

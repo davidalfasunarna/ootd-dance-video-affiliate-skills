@@ -130,9 +130,12 @@ data, dan apa yang hanya perkiraan.
 
 Jelaskan ke pengguna, singkat:
 
-- Cari produk nyata dengan kata kunci di daftar look, ambil foto produknya, lalu
-  buat ulang look dari foto itu (foto produk sebagai referensi tambahan) supaya
-  potongan, warna, dan motifnya sama dengan barang aslinya.
+- Cari produk nyata dengan kata kunci di daftar look, lalu buat ulang look dari
+  foto produknya supaya potongan, warna, dan motifnya sama dengan barang aslinya.
+  Templatnya ada di `references/prompts.md`, bagian "Dari pratinjau ke produk
+  nyata". Foto produk datang dari pengguna, dari halaman barang yang memang ia
+  promosikan, dan diunggah ke Higgsfield seperti media lain (`media_upload`, atau
+  widget unggah bila lingkungan kerja tidak bisa menjangkau host unggahnya).
 - Tiap video butuh link produk yang bisa dilacak, bukan hanya link etalase.
 - Cek pedoman konten AI marketplace yang dipakai. Saat skill ini ditulis
   (Desember 2026) halaman bantuan Shopee Singapura meminta konten AI di Shopee
@@ -152,6 +155,8 @@ Jelaskan ke pengguna, singkat:
 ## Referensi
 
 - `references/riset-pasar.md`: cara riset tiap lapis, cara membaca Google Trends
-  per provinsi, dan contoh temuan Indonesia (Desember 2026) sebagai gambaran.
+  per provinsi, dan dua contoh temuan Indonesia (Desember 2026) sebagai gambaran.
+- `scripts/trends_shares.js`: mengambil porsi pencarian per provinsi dari halaman
+  perbandingan Google Trends lewat alat browser.
 - `references/prompts.md`: templat pratinjau look dan dua belas contoh kalimat
   outfit.

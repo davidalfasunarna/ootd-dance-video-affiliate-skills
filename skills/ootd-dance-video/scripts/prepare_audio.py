@@ -10,7 +10,9 @@ mencocokkan file yang terunggah), dan perkiraan tempo.
 
 Butuh ffmpeg, ffprobe, dan numpy. Tempo adalah perkiraan dari analisa ketukan,
 bukan hasil mendengar: tempo setengah, dua kali, atau 3:2 dari angka utama bisa
-sama benarnya, jadi kandidat lain ikut dicetak.
+sama benarnya, jadi kandidat lain ikut dicetak. `tempo_bpm` adalah kandidat
+terkuat; bila ada kandidat lain yang hampir sama kuat dan berada di rentang
+80-160 BPM, kandidat itulah yang dipilih.
 """
 import argparse
 import hashlib
@@ -133,6 +135,14 @@ def main():
             "bisa sama benarnya (setengah, dua kali, atau 3:2 dari tempo utama)."
         )
 
+    # Dua kandidat yang hampir sama kuat biasanya berkelipatan. Untuk lagu joget,
+    # yang berada di rentang 80-160 BPM lebih masuk akal sebagai ketukan badan.
+    pick = None
+    if tempo:
+        near = [t for t in tempo if t["kekuatan"] >= 0.85]
+        in_range = [t for t in near if 80.0 <= t["bpm"] <= 160.0]
+        pick = (in_range or near)[0]["bpm"]
+
     print(json.dumps({
         "sumber": a.sumber,
         "durasi_sumber_detik": round(total, 2),
@@ -142,7 +152,7 @@ def main():
         "durasi_potongan_detik": round(cut_len, 2),
         "lebih_pendek_dari_diminta": length < a.duration,
         "sha256": digest,
-        "tempo_bpm": tempo[0]["bpm"] if tempo else None,
+        "tempo_bpm": pick,
         "kandidat_tempo": tempo,
         "catatan": note,
     }, indent=2, ensure_ascii=False))
