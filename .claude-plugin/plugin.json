@@ -1,0 +1,16 @@
+{
+  "name": "ootd-affiliate",
+  "description": "Tiga skill untuk membuat konten afiliasi OOTD dengan model AI di Higgsfield: karakter, outfit, dan video joget Seedance 2.6.",
+  "version": "1.0.0",
+  "author": {
+    "name": "davidalfasunarna"
+  },
+  "repository": "https://github.com/davidalfasunarna/ootd-dance-video-affiliate-skills",
+  "keywords": [
+    "higgsfield",
+    "seedance",
+    "ootd",
+    "affiliate",
+    "ai-influencer"
+  ]
+}

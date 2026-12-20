@@ -1,0 +1,16 @@
+{
+  "name": "ootd-dance-video-affiliate-skills",
+  "owner": {
+    "name": "davidalfasunarna"
+  },
+  "metadata": {
+    "description": "Skill untuk membuat karakter, outfit, dan video joget OOTD dengan Higgsfield dan Seedance 2.6."
+  },
+  "plugins": [
+    {
+      "name": "ootd-affiliate",
+      "source": "./",
+      "description": "Membuat karakter model AI, meriset dan memasangkan outfit, lalu membuat video joget OOTD 15 detik dengan Seedance 2.6 di Higgsfield."
+    }
+  ]
+}
