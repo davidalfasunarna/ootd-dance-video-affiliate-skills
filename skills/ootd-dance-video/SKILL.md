@@ -39,6 +39,11 @@ Kalau pengguna bilang gerakannya kaku atau seperti jualan, jangan menambal promp
 lama. Pindah ke resep kolom kanan dan buat ulang frame pembukanya, karena bingkai
 jauh tidak bisa diperbaiki lewat prompt video.
 
+Kalau pengguna menunjuk akun atau video contoh untuk gaya geraknya, lihat dengan
+sampel rapat, sekitar tiga frame per detik. Resep yang gagal di atas lahir dari
+membaca beberapa frame saja per video. Yang diambil dari contoh tetap tata bahasa
+formatnya (bingkai, tempo, jenis gerak), bukan footage atau urutan koreografinya.
+
 ## Batas yang tidak ditawar
 
 - **Audio selalu dari pengguna.** Skill ini tidak memilih, mencari, mengunduh,
