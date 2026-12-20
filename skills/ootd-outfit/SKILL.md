@@ -1,15 +1,6 @@
 ---
 name: ootd-outfit
-description: >-
-  Meriset outfit perempuan yang paling laku untuk pasar tertentu, menyusunnya
-  menjadi daftar look per karakter, dan membuat pratinjau tiap karakter memakai
-  look itu di Higgsfield. Pakai skill ini setiap kali pengguna bertanya outfit atau
-  OOTD apa yang laku di suatu daerah atau segmen, ingin "pasangkan outfit ke
-  karakter", butuh ide look untuk akun model AI atau afiliasi fashion, atau mau
-  mengganti baju karakter yang sudah ada, juga bila mereka hanya bilang "cariin
-  baju yang cocok buat karakter ini". English: research best-selling women's
-  outfits by region, build a lookbook per AI character, and generate outfit
-  previews for OOTD affiliate content.
+description: "Meriset outfit perempuan yang paling laku untuk pasar tertentu, menyusunnya menjadi daftar look per karakter, dan membuat pratinjau tiap karakter memakai look itu di Higgsfield. Pakai skill ini setiap kali pengguna bertanya outfit atau OOTD apa yang laku di suatu daerah atau segmen, ingin \"pasangkan outfit ke karakter\", butuh ide look untuk akun model AI atau afiliasi fashion, atau mau mengganti baju karakter yang sudah ada, juga bila mereka hanya bilang \"cariin baju yang cocok buat karakter ini\". English: research best-selling women's outfits by region, build a lookbook per AI character, and generate outfit previews for OOTD affiliate content."
 ---
 
 # OOTD outfit
@@ -30,6 +21,23 @@ Dua hal yang paling sering salah, jadi pegang dari awal:
 2. **Pratinjau bukan produk.** Gambar look menggambarkan jenis produk. Untuk video
    yang menautkan barang, look harus dibuat ulang dari foto produk aslinya supaya
    baju di video sama dengan barang yang diterima pembeli.
+
+## Bahan dan catatan
+
+Job ID wajah tiap karakter ada di `karakter/daftar-aset.md`, di folder proyek atau
+di file yang dilampirkan pengguna. Kalau catatan itu tidak ada, minta pengguna
+mengunggah gambar wajah karakternya; ID media hasil unggahan dipakai sebagai
+referensi persis seperti job ID.
+
+Wajah referensi harus karakter rekaan milik pengguna. Kalau gambar yang diberikan
+tampak seperti foto orang sungguhan, tanyakan asalnya, dan jangan lanjut bila itu
+orang lain, figur publik, atau anak.
+
+Kalau pengguna menghubungkan sebuah folder, tulis catatan di sana. Kalau tidak ada
+folder yang terhubung, tulis di direktori kerja dengan susunan yang sama dan kirim
+filenya ke pengguna di akhir, dengan pesan untuk melampirkannya lagi saat
+melanjutkan di chat lain. Tanpa catatan itu, langkah berikutnya tidak tahu job ID
+mana yang dipakai.
 
 ## Alur
 

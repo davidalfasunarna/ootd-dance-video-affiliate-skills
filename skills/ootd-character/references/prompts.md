@@ -4,6 +4,10 @@ Prompt ditulis dalam bahasa Inggris karena model gambar mengikutinya lebih patuh
 Ganti hanya bagian dalam kurung siku. Susunan kalimatnya sudah teruji; mengubah
 urutannya biasanya menurunkan kepatuhan.
 
+Semua templat ditulis dan diuji untuk karakter perempuan. Untuk karakter laki-laki,
+sesuaikan kata ganti, kalimat rambut, dan pakaian, dan anggap hasilnya belum
+teruji: periksa lebih teliti dan katakan itu ke pengguna.
+
 ## 1. Kandidat wajah
 
 Model `soul_2`, `aspect_ratio` 3:4, `quality` 2k, tanpa referensi.

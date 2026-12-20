@@ -1,15 +1,6 @@
 ---
 name: ootd-dance-video
-description: >-
-  Membuat video joget OOTD vertikal 15 detik satu take dengan Seedance 2.6 di
-  Higgsfield: karakter AI memakai look pilihan dan berjoget gaya TikTok mengikuti
-  audio yang disiapkan pengguna sendiri, dari frame pembuka, prompt koreografi,
-  pemeriksaan frame, sampai versi 4K dan catatan posting. Pakai skill ini setiap
-  kali pengguna meminta video joget, dance, atau OOTD untuk karakter atau model
-  AI, menyebut Seedance, mengirim lagu atau "backsound" untuk dibuatkan video,
-  mengeluh gerakannya "kayak jualan baju" atau kaku, atau ingin menaikkan video
-  yang sudah disetujui ke 4K. English: make a TikTok-style AI OOTD dance video
-  with Seedance 2.6 on Higgsfield for fashion affiliate content.
+description: "Membuat video joget OOTD vertikal 15 detik satu take dengan Seedance 2.6 di Higgsfield: karakter AI memakai look pilihan dan berjoget gaya TikTok mengikuti audio yang disiapkan pengguna sendiri, dari frame pembuka, prompt koreografi, pemeriksaan frame, sampai versi 4K dan catatan posting. Pakai skill ini setiap kali pengguna meminta video joget, dance, atau OOTD untuk karakter atau model AI, menyebut Seedance, mengirim lagu atau \"backsound\" untuk dibuatkan video, mengeluh gerakannya \"kayak jualan baju\" atau kaku, atau ingin menaikkan video yang sudah disetujui ke 4K. English: make a TikTok-style AI OOTD dance video with Seedance 2.6 on Higgsfield for fashion affiliate content."
 ---
 
 # OOTD dance video
@@ -72,6 +63,13 @@ terpilih tiap karakter. Dari pengguna: **satu file audio per video** (di folder
 `audio/` proyek atau dilampirkan di chat) dan, kalau ada, gambaran lokasi. Kalau look belum dipilih, kembali ke `ootd-outfit`; jangan
 memilihkan diam-diam.
 
+Kalau catatan itu tidak ada (misalnya chat baru tanpa folder), minta pengguna
+melampirkan `daftar-aset.md` atau mengunggah gambar wajah dan gambar look-nya; ID
+media hasil unggahan dipakai sebagai referensi persis seperti job ID. Wajah
+referensi harus karakter rekaan milik pengguna: kalau gambarnya tampak seperti
+foto orang sungguhan, tanyakan asalnya, dan jangan lanjut bila itu orang lain,
+figur publik, atau anak.
+
 Kalau audionya belum ada, minta ke pengguna dan jelaskan yang dibutuhkan:
 
 - File audio atau video (mp3, m4a, wav, mp4), satu per video, diberi nama yang
@@ -116,7 +114,8 @@ menjangkau host unggahnya: `media_upload`, PUT file ke URL yang diberikan, lalu
 `media_confirm`. Kalau tidak, pengguna mengunggahnya sendiri lewat
 `media_upload_widget`, yang dipanggil sebagai satu-satunya alat di giliran itu.
 Widget itu menerima **satu audio per widget**, jadi tiga lagu berarti tiga widget.
-Catat ID media tiap audio di `video/rencana-video.md`.
+Catat ID media tiap audio di `video/rencana-video.md`. Audio yang sudah pernah
+diunggah dan ID medianya tercatat di sana tidak perlu diunggah ulang.
 
 ### 3. Frame pembuka
 
@@ -248,7 +247,8 @@ sekali: upscale yang disetujui, atau render ulang.
 
 Tulis `video/rencana-video.md` di folder proyek: pasangan karakter, look, audio,
 lokasi; ID media dan job; prompt yang dipakai; hasil pemeriksaan; kredit. Tambahkan
-video ke `karakter/daftar-aset.md`.
+video ke `karakter/daftar-aset.md`. Kalau tidak ada folder yang terhubung, tulis
+di direktori kerja dan kirim kedua file itu ke pengguna.
 
 Tampilkan hasil dengan `show_generation_by_ids`. Kalau file tidak bisa diunduh ke
 folder pengguna, beri link dan skrip unduh, dan katakan itu apa adanya.

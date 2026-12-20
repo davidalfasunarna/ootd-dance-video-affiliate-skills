@@ -1,15 +1,6 @@
 ---
 name: ootd-character
-description: >-
-  Membuat karakter model fashion AI yang orisinal dan konsisten lewat konektor
-  Higgsfield: kandidat wajah bernomor, pilihan pengguna, outfit dasar, dan lembar
-  karakter tiga panel yang dipakai ulang di semua gambar dan video. Pakai skill ini
-  setiap kali pengguna ingin membuat karakter, model, persona, atau influencer AI
-  untuk akun OOTD, afiliasi fashion, atau konten joget; meminta "kandidat wajah",
-  "buat cewek AI", "virtual model", atau wajah yang sama di banyak konten; juga
-  ketika mereka baru mau memulai akun model AI dan belum punya karakter. English:
-  create a consistent original AI fashion character, AI influencer face options,
-  and a character sheet for OOTD / affiliate dance videos.
+description: "Membuat karakter model fashion AI yang orisinal dan konsisten lewat konektor Higgsfield: kandidat wajah bernomor, pilihan pengguna, outfit dasar, dan lembar karakter tiga panel yang dipakai ulang di semua gambar dan video. Pakai skill ini setiap kali pengguna ingin membuat karakter, model, persona, atau influencer AI untuk akun OOTD, afiliasi fashion, atau konten joget; meminta \"kandidat wajah\", \"buat cewek AI\", \"virtual model\", atau wajah yang sama di banyak konten; juga ketika mereka baru mau memulai akun model AI dan belum punya karakter. English: create a consistent original AI fashion character, AI influencer face options, and a character sheet for OOTD / affiliate dance videos."
 ---
 
 # OOTD character
@@ -160,6 +151,12 @@ Ketiga skill memakai susunan folder yang sama supaya bisa saling melanjutkan:
   audio/potongan/              potongan 15 detik
   video/rencana-video.md       pasangan karakter, look, audio, prompt, hasil
 ```
+
+Kalau pengguna menghubungkan sebuah folder, tulis catatan di sana. Kalau tidak ada
+folder yang terhubung, tulis di direktori kerja dengan susunan yang sama dan kirim
+filenya ke pengguna di akhir, dengan pesan untuk melampirkannya lagi saat
+melanjutkan di chat lain. Tanpa catatan itu, langkah berikutnya tidak tahu job ID
+mana yang dipakai.
 
 ## Biaya yang pernah teramati
 
